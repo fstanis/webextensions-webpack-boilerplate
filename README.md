@@ -1,6 +1,6 @@
 # Browser Extension Webpack Boilerplate
 
-A basic boilerplate for creating [WebExtensions API-based Browser Extensions](https://developer.mozilla.org/en-US/Add-ons/WebExtensions) using [Webpack](https://webpack.js.org/).
+A basic boilerplate for creating [WebExtensions API-based Browser Extensions](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions) using [Webpack](https://webpack.js.org/).
 
 ## Supported browsers
 
@@ -13,9 +13,9 @@ Extensions created this way are, at least in theory, compatible with the followi
 -   Opera
 -   Microsoft Edge
 
-Actual compatibility will depend on the APIs you used. [MDN provides a comprehensive comparison](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs).
+Actual compatibility will depend on the APIs you used. [MDN provides a comprehensive comparison](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs).
 
-While [Chrome's APIs currently differ](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Porting_a_Google_Chrome_extension)
+While [Chrome's APIs currently differ](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Porting_a_Google_Chrome_extension)
 from the standard, this boilerplate utilises [webextension-polyfill](https://github.com/mozilla/webextension-polyfill)
 which allows you to seamlessly use the `browser.*` APIs regardless of browser.
 The polyfill is automatically included by Webpack when needed.
@@ -65,18 +65,18 @@ what tells Webpack which other files - most notably, HTML and JS - need to be
 compiled.
 
 ### src/background
-Contains the script running as [background script](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts)
+Contains the script running as [background script](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts)
 for the extension. Since scripts are bundled with Webpack, it's advisable to
 have only a single entry script here, **index.js**, which loads other
 dependencies using `import` statements (as seen with importing the `getOS`
 function from **getos.js**).
 
 ### src/content
-Contains [content script(s)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts)
+Contains [content script(s)](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts)
 injected into other web pages.
 
 Content scripts can be injected using the `content_scripts` property in
-**manifest.json** or by calling the [executeScript](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/Tabs/executeScript)
+**manifest.json** or by calling the [executeScript](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/Tabs/executeScript)
 method on a tab. In this set-up, the latter is used and the content script is
 injected from **src/popup/index.js**.
 
@@ -91,7 +91,7 @@ of the browser(s) you're targetting to ensure all the required sizes are
 provided.
 
 ### src/popup
-The [popup dialog](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/user_interface/Popups).
+The [popup dialog](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Popups).
 In this set-up, the popup dialog is defined in **manifest.json** to appear when
 the browser action is pressed - this is normally a button that's always visible
 next to the address bar.
@@ -100,7 +100,7 @@ This folder also serves to demonstrate a "full" page, with its own HTML, JS and
 CSS file. 
 
 ### src/options
-The [options page](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/user_interface/Options_pages).
+The [options page](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Options_pages).
 In this set-up, a static html file that has no scripts attached to it. The same
 set-up from the popup dialog can be used to add CSS and JS files to it.
 
@@ -111,7 +111,7 @@ this set-up deals with shared resources.
 
 ## Developing a new extension
 *It's highly recommended to [get familiar with Webpack](https://webpack.js.org/guides/getting-started/),
-and [read about WebExtensions on MDN](https://developer.mozilla.org/en-US/Add-ons/WebExtensions)
+and [read about WebExtensions on MDN](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
 before you continue.*
 
 1.  [Install Node.js](https://nodejs.org/en/download/).
